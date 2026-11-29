@@ -57,7 +57,7 @@ const ckey=(a,b)=>a<b?a*52+b:b*52+a;
 function keptIn(w,i,j){if(!w.cut.size)return comboCount(CELLN[i][j]);let n=0;for(const [a,b] of cellCombos(i,j))if(!w.cut.has(ckey(a,b)))n++;return n;}
 const ranges=[newRange(),newRange(),newRange()];
 const PN=['ヒーロー','相手1','相手2']; // player names in 3-player mode
-const wideMq=window.matchMedia('(min-width:1100px)'); // where the 3-player button shows
+const wideMq=window.matchMedia('(min-width:740px)'); // where the 3-player button shows (iPad mini portrait is 744)
 let precision=2000, lastRes=null;
 const SLOTS={hero:{cap:2,label:'ヒーロー'},board:{cap:5,label:'ボード'}};
 const cardsOf=k=>k==='hero'?hero:board;
