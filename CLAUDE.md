@@ -84,7 +84,7 @@ Upstash for Redis（プロジェクトにつないだ Marketplace リソース�
 - ボード 0枚・デッドあり: ボード単位のモンテカルロ（`se` は比推定量の標準誤差）
 - ボード 1〜2枚は非対応（`{error}`）
 
-3人モード（UI の mode `'multi'`、幅 1100px 以上でだけボタンが出る）は `computeMultiEquity(ranges, board, dead, opts)` を使う。
+3人モード（UI の mode `'multi'`、幅 740px 以上でだけボタンが出る。iPad mini 縦は 744px）は `computeMultiEquity(ranges, board, dead, opts)` を使う。
 モンテカルロ専用で、`opts.trials`（既定 100万）と `seed` を取り、`onProgress` の第2引数はプレイヤーごとの暫定エクイティの配列。
 戻り値は `{players:[{equity, win, tie, lose, perCombo, nCombos}], se:[...], mode:'mc', nTrials}`。Worker へは `{multi:[range,...]}` で渡す。
 

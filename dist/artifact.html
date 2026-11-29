@@ -71,10 +71,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   .cols{grid-template-areas:"board board" "hero villain"}
   .cols.rvr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
-/* 3-player mode, wide screens only: the page takes the whole width and the
+/* 3-player mode, tablet width and up (iPad mini portrait is 744px): the page takes the whole width and the
    three ranges sit abreast under the board. The result band stays pinned to
    the top instead of the sticky bar, which only knows one equity. */
-@media(max-width:1099px){.pconly{display:none}}
+@media(max-width:739px){.pconly{display:none}}
 #rp2{grid-area:villain2}
 .cols.multi{grid-template-areas:"board" "hero" "villain" "villain2"}
 @media(min-width:960px){.cols.multi{grid-template-areas:"board board board" "hero villain villain2";grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -1149,7 +1149,7 @@ const ckey=(a,b)=>a<b?a*52+b:b*52+a;
 function keptIn(w,i,j){if(!w.cut.size)return comboCount(CELLN[i][j]);let n=0;for(const [a,b] of cellCombos(i,j))if(!w.cut.has(ckey(a,b)))n++;return n;}
 const ranges=[newRange(),newRange(),newRange()];
 const PN=['ヒーロー','相手1','相手2']; // player names in 3-player mode
-const wideMq=window.matchMedia('(min-width:1100px)'); // where the 3-player button shows
+const wideMq=window.matchMedia('(min-width:740px)'); // where the 3-player button shows (iPad mini portrait is 744)
 let precision=2000, lastRes=null;
 const SLOTS={hero:{cap:2,label:'ヒーロー'},board:{cap:5,label:'ボード'}};
 const cardsOf=k=>k==='hero'?hero:board;
